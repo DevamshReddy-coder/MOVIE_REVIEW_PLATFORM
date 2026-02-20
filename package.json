@@ -1,0 +1,17 @@
+{
+    "name": "movie-review-platform",
+    "version": "1.0.0",
+    "description": "CineCritiq - Movie Review Platform",
+    "main": "backend/server.js",
+    "scripts": {
+        "start": "cd backend && node server.js",
+        "server": "cd backend && npm run dev",
+        "client": "cd frontend && npm run dev",
+        "dev": "concurrently \"npm run server\" \"npm run client\"",
+        "build": "cd frontend && npm install && npm run build",
+        "heroku-postbuild": "npm run build && cd backend && npm install"
+    },
+    "dependencies": {
+        "concurrently": "^9.1.2"
+    }
+}

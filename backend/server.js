@@ -27,10 +27,18 @@ app.use('/api/auth', authRoutes);
 app.use('/api/movies', movieRoutes);
 app.use('/api/users', userRoutes);
 
-// Basic Route
-app.get('/', (req, res) => {
-    res.json({ message: 'Movie Review Platform API is running...' });
-});
+// Serve Static Assets in Production
+if (process.env.NODE_ENV === 'production') {
+    app.use(express.static(path.join(__dirname, '../frontend/dist')));
+    
+    app.get('*', (req, res) => {
+        res.sendFile(path.resolve(__dirname, '../frontend', 'dist', 'index.html'));
+    });
+} else {
+    app.get('/', (req, res) => {
+        res.json({ message: 'Movie Review Platform API is running...' });
+    });
+}
 
 // Database Connection
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/movie-review-platform')
