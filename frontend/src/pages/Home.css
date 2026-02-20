@@ -1,0 +1,233 @@
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+
+.home-page {
+    margin-top: -80px;
+}
+
+/* Hero Slider */
+.hero-slider {
+    height: 90vh;
+    width: 100%;
+}
+
+.main-swiper {
+    height: 100%;
+    width: 100%;
+}
+
+.hero-slide {
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    position: relative;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+}
+
+.main-swiper .swiper-slide-active .hero-slide {
+    opacity: 1;
+}
+
+.slide-content {
+    z-index: 10;
+    width: 100%;
+}
+
+.badge {
+    background: var(--primary);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.slide-title {
+    font-size: 5.5rem;
+    margin-bottom: 1rem;
+    line-height: 1;
+    max-width: 900px;
+}
+
+.slide-meta {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.slide-meta .rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffd700;
+    font-weight: 800;
+}
+
+.slide-synopsis {
+    max-width: 600px;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin-bottom: 3rem;
+}
+
+/* Highlights Bar */
+.highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: -50px;
+    position: relative;
+    z-index: 100;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-radius: 20px;
+}
+
+.highlight-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--primary);
+}
+
+.highlight-item h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.highlight-item p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Section Header */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+.section-header .section-title {
+    margin-bottom: 0;
+}
+
+.view-all {
+    background: none;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Discover Card */
+.discover {
+    margin: 100px auto;
+}
+
+.discover-card {
+    border-radius: 30px;
+    padding: 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.1), rgba(15, 16, 20, 0.2));
+}
+
+.discover-info h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+}
+
+.discover-info p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+}
+
+.loading-screen {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 2px;
+}
+
+/* Custom Swiper Navigation */
+.swiper-button-next,
+.swiper-button-prev {
+    color: white !important;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--primary) !important;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.trending {
+    margin-top: 8rem;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+@media (max-width: 1024px) {
+    .slide-title {
+        font-size: 4rem;
+    }
+
+    .highlights {
+        grid-template-columns: 1fr;
+        margin-top: 50px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .slide-title {
+        font-size: 3rem;
+    }
+
+    .discover-card {
+        padding: 3rem;
+        text-align: center;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        width: fit-content;
+    }
+}
